@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>snkgeographer — Seyided Nefise Karaosmanoğlu · Coğrafyacı &amp; CBS Araştırmacısı</title>
+  <meta name="description" content="snkgeographer — Seyided Nefise Karaosmanoğlu. Akdeniz Üniversitesi Coğrafya Doktora Öğrencisi. Yörük kadınların kültür coğrafyası, ArcGIS Pro harita atlası, saha fotoğrafları, göç ve sağlık coğrafyası araştırmaları." />
+  <meta property="og:title" content="snkgeographer — Seyided Nefise Karaosmanoğlu" />
+  <meta property="og:description" content="Kültür ve feminist coğrafya, ArcGIS Pro harita portföyü, Antalya Yörük saha fotoğrafları, göç ve sağlık coğrafyası araştırmaları." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="skip">İçeriğe geç</a>
+
+  <!-- kgeographer-inspired Masthead + Upgraded Pill Navigation -->
+  <header class="masthead" id="top">
+    <div class="container">
+      <div class="masthead-top">
+        <a href="#top" class="brand-lockup" aria-label="snkgeographer — Seyided Nefise Karaosmanoğlu">
+          <span class="brand-emblem" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="44" height="44" fill="none">
+              <rect width="48" height="48" rx="12" fill="var(--nav-bg)"/>
+              <circle cx="24" cy="24" r="16.5" stroke="#D8C8AE" stroke-width="1" stroke-dasharray="2.5 2.5" opacity="0.8"/>
+              <circle cx="24" cy="24" r="10.5" stroke="var(--accent)" stroke-width="1.4"/>
+              <path d="M24 7 L26.8 21.2 L24 24 L21.2 21.2 Z" fill="var(--accent)"/>
+              <path d="M24 41 L21.2 26.8 L24 24 L26.8 26.8 Z" fill="#F4F2EC"/>
+              <circle cx="24" cy="24" r="2.1" fill="#FFFFFF"/>
+            </svg>
+          </span>
+          <span class="brand-titles">
+            <span class="brand-wordmark">snkgeographer</span>
+            <span class="brand-sub" data-i18n="brand.sub">Seyided Nefise Karaosmanoğlu · Coğrafya Doktora Öğrencisi</span>
+          </span>
+        </a>
+
+        <div class="masthead-controls">
+          <span class="coord-pill mono">36°53′N · 30°42′E</span>
+          <button type="button" class="ctrl-btn" id="lang-toggle" aria-label="Dil değiştir">
+            <span id="lang-label">EN</span>
+          </button>
+          <button type="button" class="ctrl-btn icon-only" id="theme-toggle" aria-label="Tema değiştir" title="Tema değiştir">
+            <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+          </button>
+          <button type="button" class="ctrl-btn icon-only mobile-menu-btn" id="menu-toggle" aria-label="Menüyü aç" aria-expanded="false">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 7h16M4 12h16M4 17h16"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Classic kgeographer Dark Rounded Nav Pill Bar -->
+      <nav class="nav-pill" id="site-nav" aria-label="Ana gezinme">
+        <a href="#home" class="nav-link active" data-i18n="nav.home">Ana Sayfa</a>
+        <a href="#maps" class="nav-link" data-i18n="nav.maps">Harita &amp; CBS Atlası</a>
+        <a href="#portfolio" class="nav-link" data-i18n="nav.portfolio">Geospatial Portfolyo</a>
+        <a href="#fieldwork" class="nav-link" data-i18n="nav.fieldwork">Saha Fotoğrafları</a>
+        <a href="#research" class="nav-link" data-i18n="nav.research">Araştırmalar</a>
+        <a href="#cv" class="nav-link" data-i18n="nav.cv">Özgeçmiş (CV)</a>
+        <a href="#contact" class="nav-link" data-i18n="nav.contact">İletişim</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container page-stack">
+
+    <!-- 1. HOME / EXECUTIVE OVERVIEW CARD -->
+    <section class="paper-card hero-card" id="home">
+      <div class="hero-top-grid">
+        <div class="hero-intro">
+          <p class="kicker mono" data-i18n="home.kicker">SNK GEO RESEARCH · KÜLTÜR, MEKÂN VE CBS</p>
+          <h1 class="display-title" data-i18n="home.title">Seyided Nefise Karaosmanoğlu</h1>
+          <p class="lead-text" data-i18n="home.lead">
+            <strong>Akdeniz Üniversitesi Coğrafya Anabilim Dalı Doktora Öğrencisi</strong>, coğrafyacı ve mekânsal veri araştırmacısıyım. Çalışmalarımı <strong>kültür ve feminist coğrafya</strong>, <strong>göç araştırmaları</strong>, <strong>arazi kullanım dönüşümü (CBS / Uzaktan Algılama)</strong> ve <strong>sağlık coğrafyası</strong> kesişiminde yürütüyorum.
+          </p>
+          <p class="body-text" data-i18n="home.bio2">
+            Doktora tezimde <em>“Antalya’da Yörük Kadınların Kültür Coğrafyası”</em> başlığıyla Toroslar’dan sehil kuşağına uzanan göçerlik, yaylacılık, örtü altı tarım ve kentleşme dönüşümlerini <strong>Doreen Massey’in Güç Geometrisi</strong>, <strong>Hägerstrand’ın Zaman Coğrafyası</strong>, <strong>Go-Along saha görüşmeleri</strong> ve <strong>ArcGIS Pro</strong> haritalamasıyla inceliyorum.
+          </p>
+
+          <div class="action-row">
+            <a href="#maps" class="btn btn-dark" data-i18n="home.ctaMaps">Haritalama Çalışmaları (8)</a>
+            <a href="#portfolio" class="btn btn-outline" data-i18n="home.ctaPortfolio">Geospatial Portfolyo (6)</a>
+            <a href="#fieldwork" class="btn btn-outline" data-i18n="home.ctaPhotos">Saha Fotoğrafları (9)</a>
+            <a href="#cv" class="btn btn-ghost" data-i18n="home.ctaCv">Akademik CV →</a>
+          </div>
+        </div>
+
+        <!-- Right Research & Cartography Scope Card (Replaces Embargoed Map Preview) -->
+        <aside class="hero-aside">
+          <div class="scope-card">
+            <p class="kicker mono" data-i18n="scope.kicker">KARTOGRAFYA &amp; ARAŞTIRMA ODAĞI</p>
+            <h2 class="scope-title" data-i18n="scope.title">Ne Üzerine Çalışıyorum?</h2>
+            <dl class="scope-list">
+              <div>
+                <dt class="mono" data-i18n="scope.l1">ÇALIŞMA SAHASI</dt>
+                <dd data-i18n="scope.v1">Antalya (19 ilçe), Sehil Kuşağı (0–700 m) ve Batı/Orta Toroslar yaylaları</dd>
+              </div>
+              <div>
+                <dt class="mono" data-i18n="scope.l2">CBS &amp; UZAKTAN ALGILAMA</dt>
+                <dd data-i18n="scope.v2">ArcGIS Pro 3.5, QGIS, Google Earth Engine, WorldView-2/3, Landsat-5, 30m DEM</dd>
+              </div>
+              <div>
+                <dt class="mono" data-i18n="scope.l3">TEMATİK ANALİZLER</dt>
+                <dd data-i18n="scope.v3">Yörük göç güzergâhları, kentleşme &amp; sera dönüşümü, kıyı turizmi, topografya ve jeoloji</dd>
+              </div>
+            </dl>
+            <p class="scope-note mono" data-i18n="scope.note">
+              Not: Makale ve doktora harita görselleri yayın süreci tamamlanana kadar erişime kapalıdır; aşağıda yöntem ve kapsam özetleri sunulmaktadır.
+            </p>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Two-column "What I Do" & "Academic Route" band (inspired by kgeographer.org) -->
+      <div class="home-lower-grid">
+        <div class="info-box">
+          <h2 class="sub-heading" data-i18n="home.whatTitle">Neler Yapıyorum?</h2>
+          <ul class="bullet-list">
+            <li data-i18n="home.w1"><strong>Kültür &amp; Feminist Coğrafya Saha Araştırması:</strong> Yörük kadınların gündelik yaşamı, yayla–sehil hareketliliği, dokuma ve mekânsal bellek üzerine Go-Along ve derinlemesine mülakatlar.</li>
+            <li data-i18n="home.w2"><strong>CBS &amp; Uzaktan Algılama Haritalaması:</strong> ArcGIS Pro 3.5 ile yüksek çözünürlüklü uydu görüntülerinden (WorldView-2/3, Landsat-5) çok zamanlı kentleşme, turizm ve sera dönüşüm haritaları.</li>
+            <li data-i18n="home.w3"><strong>Göç &amp; Sağlık Coğrafyası Analizi:</strong> SPSS ve SmartPLS ile anket/ölçek çözümlemeleri, TÜİK il bazlı demografi ve ölüm nedenleri mekânsal analizleri.</li>
+            <li data-i18n="home.w4"><strong>Çevre &amp; Yerel Sürdürülebilirlik:</strong> TEMA Vakfı gönüllülüğü ve Antalya Büyükşehir Belediyesi Gençlik Meclisi iklim/sıfır atık politika önerileri.</li>
+          </ul>
+        </div>
+
+        <div class="route-box">
+          <div class="route-head">
+            <h2 class="sub-heading" data-i18n="home.routeTitle">Akademik &amp; Saha Rotası</h2>
+            <span class="route-hint mono" data-i18n="atlas.hint">Şehirlere tıklayın</span>
+          </div>
+          <svg viewBox="0 0 460 190" class="turkey-map" role="img" aria-label="Antalya, Kahramanmaraş ve Erzurum akademik haritası">
+            <path class="anatolia-shape" d="M36 82 L78 62 L138 56 L202 42 L274 48 L344 40 L414 54 L428 96 L396 134 L344 144 L286 146 L246 164 L212 152 L156 166 L96 158 L48 138 L28 108 Z"/>
+            <path class="route-arc" d="M352 84 Q295 102 246 136"/>
+            <path class="route-arc" d="M246 136 Q186 146 140 152"/>
+            <g class="map-node active" data-city="antalya" tabindex="0" role="button" aria-label="Antalya">
+              <circle class="pulse" cx="140" cy="152" r="12"/>
+              <circle class="core" cx="140" cy="152" r="5"/>
+              <text x="140" y="176" text-anchor="middle">Antalya</text>
+            </g>
+            <g class="map-node" data-city="maras" tabindex="0" role="button" aria-label="Kahramanmaraş">
+              <circle class="pulse" cx="246" cy="136" r="12"/>
+              <circle class="core" cx="246" cy="136" r="5"/>
+              <text x="246" y="121" text-anchor="middle">Kahramanmaraş</text>
+            </g>
+            <g class="map-node" data-city="erzurum" tabindex="0" role="button" aria-label="Erzurum">
+              <circle class="pulse" cx="352" cy="84" r="12"/>
+              <circle class="core" cx="352" cy="84" r="5"/>
+              <text x="352" y="69" text-anchor="middle">Erzurum</text>
+            </g>
+          </svg>
+          <div class="route-detail" aria-live="polite">
+            <div class="mono route-coords" id="atlas-coords">36°53′N, 30°42′E · 2018 – GÜNCEL</div>
+            <strong id="atlas-title">Antalya · Akdeniz Üniversitesi &amp; Toroslar Sahası</strong>
+            <p id="atlas-desc">Coğrafya Doktora (2024–), Yüksek Lisans (2022), Siyaset Bilimi Lisans (2022), Antalya Yörük saha araştırması ve ArcGIS harita projeleri.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. CARTOGRAPHY & GIS WORKS (Methodological Summaries — Map Plates Embargoed Pre-Publication) -->
+    <section class="paper-card" id="maps">
+      <div class="section-header">
+        <div>
+          <p class="kicker mono" data-i18n="maps.kicker">KARTOGRAFYA &amp; CBS ÇALIŞMALARI</p>
+          <h2 class="section-title" data-i18n="maps.title">Haritalama &amp; Mekânsal Analiz Özeti (ArcGIS Pro 3.5)</h2>
+          <p class="section-intro" data-i18n="maps.intro">
+            Doktora tezim ve yayın sürecindeki makalelerim kapsamında ArcGIS Pro 3.5, yüksek çözünürlüklü uydu görüntüleri ve ulusal/uluslararası mekânsal veri tabanlarıyla yürüttüğüm haritalama çalışmalarının yöntem ve kapsam özetleri.
+          </p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Harita kategorileri">
+          <button type="button" class="filter-btn active" data-map-filter="all" role="tab" aria-selected="true" data-i18n="maps.fAll">Tümü (8)</button>
+          <button type="button" class="filter-btn" data-map-filter="change" role="tab" aria-selected="false" data-i18n="maps.fChange">Arazi Değişimi (2)</button>
+          <button type="button" class="filter-btn" data-map-filter="cultural" role="tab" aria-selected="false" data-i18n="maps.fCultural">Yörük &amp; Sehil (3)</button>
+          <button type="button" class="filter-btn" data-map-filter="physical" role="tab" aria-selected="false" data-i18n="maps.fPhysical">Fiziki &amp; Jeoloji (3)</button>
+        </div>
+      </div>
+
+      <p class="embargo-note" data-i18n="maps.embargoNote">
+        <strong>Yayın Öncesi Görsel Ambargosu:</strong> İlgili makale ve doktora tezi henüz yayınlanmadığı için harita görselleri siteden kaldırılmıştır; aşağıda her çalışmada kullanılan veri kaynakları, koordinat sistemi ve mekânsal analiz kapsamı paylaşılmaktadır.
+      </p>
+
+      <div class="portfolio-list" id="maps-list">
+        <!-- Map 0: Yörük Göçebe Yolları -->
+        <article class="portfolio-entry" data-map-cat="cultural">
+          <div class="entry-body">
+            <div class="entry-badges mono">
+              <span class="badge-accent" data-i18n="m0.tag">Kültür &amp; Göç Coğrafyası</span>
+              <span>Lambert K.K. / ED50</span>
+            </div>
+            <h3 data-i18n="m0.title">Göçebe Yolları ve Yaylaları Haritası (Antalya &amp; Batı Toroslar)</h3>
+            <p data-i18n="m0.desc">
+              Antalya sehil kuşağından (0–700 m) Feslikan, Üçoluk, Girdev, Gömbe, Anamas/Dedegöl, Söbüçimen, Eğrigöl ve Taşeli yaylalarına uzanan tarihsel Yörük göç güzergâhlarının MEB, Antalya DEM, DSİ ve Living Atlas verileriyle sayısallaştırılmış sentezi.
+            </p>
+            <div class="entry-footer">
+              <span class="mono" data-i18n="m0.meta">Kaynak: MEB · Antalya DEM · DSİ · Living Atlas</span>
+              <span class="embargo-pill mono" data-i18n="maps.embargoTag">Yayın sürecinde · Görsel gizli</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Map 1: Aksu - Altıntaş 2016–2025 -->
+        <article class="portfolio-entry" data-map-cat="change">
+          <div class="entry-body">
+            <div class="entry-badges mono">
+              <span class="badge-accent" data-i18n="m1.tag">Uzaktan Algılama · Değişim Analizi</span>
+              <span>EPSG:3857 · 0,5 m WorldView-2</span>
+            </div>
+            <h3 data-i18n="m1.title">Aksu – Altıntaş Kentleşme Sınırı (2016–2025) ve Plastik Sera Dağılışı</h3>
+            <p data-i18n="m1.desc">
+              Antalya Havalimanı doğusundaki Altıntaş (~860 ha yoğun kentleşme) ve Doğu Gelişim Zonu (~427 ha) üzerinde 2016 ve 2025 Maxar WorldView-2 görüntüleri ile Global-PCG-10 (2020, 10 m) sera katmanını karşılaştıran 9 yıllık mekânsal dönüşüm haritası.
+            </p>
+            <div class="entry-footer">
+              <span class="mono" data-i18n="m1.meta">Maxar WorldView-2 (Esri Wayback) · Global-PCG-10</span>
+              <span class="embargo-pill mono" data-i18n="maps.embargoTag">Yayın sürecinde · Görsel gizli</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Map 2: Serik - Belek 1985–2022 -->
+        <article class="portfolio-entry" data-map-cat="change">
+          <div class="entry-body">
+            <div class="entry-badges mono">
+              <span class="badge-accent" data-i18n="m2.tag">37 Yıllık Kıyı Dönüşümü</span>
+              <span>EPSG:3857 · Landsat-5 &amp; WorldView-3</span>
+            </div>
+            <h3 data-i18n="m2.title">Serik – Belek Kıyı Turizmi, Golf Sahaları ve Yerleşme Değişimi (1985–2022)</h3>
+            <p data-i18n="m2.desc">
+              1985 USGS Landsat-5 TM (30 m) turizm öncesi doğal kıyı kumulları ve orman kuşağını, 2022 WorldView-3 (0,31 m) kıyı turizm/otel kuşağı (~424 ha), golf sahaları (~733 ha) ve Belek–Kadriye yerleşmesi (~368 ha) ile karşılaştıran kıyı dönüşüm analizi.
+            </p>
+            <div class="entry-footer">
+              <span class="mono" data-i18n="m2.meta">USGS Landsat-5 L2 (1985) · WorldView-3 (2022)</span>
+              <span class="embargo-pill mono" data-i18n="maps.embargoTag">Yayın sürecinde · Görsel gizli</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Map 3: Antalya Sehil Kuşağı -->
+        <article class="portfolio-entry" data-map-cat="cultural">
+          <div class="entry-body">
+            <div class="entry-badges mono">
+              <span class="badge-accent" data-i18n="m3.tag">Kışlak – Yayla Kuşaklaması</span>
+              <span>Lambert K.K. / ED50 · HGM DEM</span>
+            </div>
+            <h3 data-i18n="m3.title">Antalya Sehil Kuşağı Kademeli Haritası (0–700 m)</h3>
+            <p data-i18n="m3.desc">
+              Antalya il yüzölçümünün %38,4'ünü (~7.971 km²) oluşturan 0–700 m sehil (kışlak) kuşağını 100–200 m yükselti basamaklarıyla yüksek yayla kuşağından (>700 m) ayıran dikey ekolojik kuşaklama haritası.
+            </p>
+            <div class="entry-footer">
+              <span class="mono" data-i18n="m3.meta">HGM DEM · DSİ · İdari Sınırlar</span>
+              <span class="embargo-pill mono" data-i18n="maps.embargoTag">Yayın sürecinde · Görsel gizli</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Map 4: Çalışma Alanı Lokasyon (Fiziki) -->
+        <article class="portfolio-entry" data-map-cat="cultural">
+          <div class="entry-body">
+            <div class="entry-badges mono">
+              <span class="badge-accent" data-i18n="m4.tag">Doktora Çalışma Sahası</span>
+              <span>1. TİK Sunumu · 300 DPI</span>
+            </div>
+            <h3 data-i18n="m4.title">Antalya İli Çalışma Alanı Fiziki Lokasyon Haritası</h3>
+            <p data-i18n="m4.desc">
+              Antalya'nın 19 ilçesini, Akdeniz kıyı şeridini, Toros dağ sistemlerini ve Türkiye içindeki konumunu bir arada gösteren doktora 1. Tez İzleme Komitesi (TİK) referans lokasyon haritası.
+            </p>
+            <div class="entry-footer">
+              <span class="mono" data-i18n="m4.meta">ArcGIS Pro 3.5 · Akdeniz Üniversitesi 1. TİK</span>
+              <span class="embargo-pill mono" data-i18n="maps.embargoTag">Yayın sürecinde · Görsel gizli</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Map 5: Antalya Topografya -->
+        <article class="portfolio-entry" data-map-cat="physical">
+          <div class="entry-body">
+            <div class="entry-badges mono">
+              <span class="badge-accent" data-i18n="m5.tag">Jeomorfoloji &amp; Yükselti</span>
+              <span>DEM · Kabartma &amp; İzohips</span>
+            </div>
+            <h3 data-i18n="m5.title">Antalya Topografya ve Yükselti Basamakları Haritası</h3>
+            <p data-i18n="m5.desc">
+              Kıyı ovalarından Beydağları, Akdağ ve Geyik Dağları'na uzanan (%77,8 dağlık) sert rölyefi, akarsu havzalarını ve dikey hareketlilik koridorlarını ortaya koyan hipsometrik topografya haritası.
+            </p>
+            <div class="entry-footer">
+              <span class="mono" data-i18n="m5.meta">OpenTopography / HGM DEM · ArcGIS Pro</span>
+              <span class="embargo-pill mono" data-i18n="maps.embargoTag">Yayın sürecinde · Görsel gizli</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Map 6: Yükselti Profili -->
+        <article class="portfolio-entry" data-map-cat="physical">
+          <div class="entry-body">
+            <div class="entry-badges mono">
+              <span class="badge-accent" data-i18n="m6.tag">Topografik Kesit</span>
+              <span>Antalya Merkez – Korkuteli</span>
+            </div>
+            <h3 data-i18n="m6.title">Antalya Merkez – Korkuteli Yükselti Profili</h3>
+            <p data-i18n="m6.desc">
+              Kıyı traverten düzlüğünden (sehil) Batı Toros geçitleri üzerinden Korkuteli yayla platosuna çıkışta kısa mesafedeki keskin yükselti artışını görselleştiren topografik profil kesiti.
+            </p>
+            <div class="entry-footer">
+              <span class="mono" data-i18n="m6.meta">DEM Profil Analizi · ArcGIS Pro</span>
+              <span class="embargo-pill mono" data-i18n="maps.embargoTag">Yayın sürecinde · Görsel gizli</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Map 7: Antalya Jeoloji -->
+        <article class="portfolio-entry" data-map-cat="physical">
+          <div class="entry-body">
+            <div class="entry-badges mono">
+              <span class="badge-accent" data-i18n="m7.tag">Jeoloji &amp; Tektonik</span>
+              <span>Lambert K.K. / ED50 · MTA</span>
+            </div>
+            <h3 data-i18n="m7.title">Antalya Jeoloji ve Diri Faylar Haritası</h3>
+            <p data-i18n="m7.desc">
+              Kuvaterner alüvyon/traverten düzlükleri, Kretase karstik kireçtaşları, ofiyolitik seriler, Alanya Masifi Paleozoyik birimleri ve MTA diri fay hatlarını bütünleştiren il ölçekli jeoloji haritası.
+            </p>
+            <div class="entry-footer">
+              <span class="mono" data-i18n="m7.meta">USGS / Living Atlas · MTA Diri Fay Haritası · DEM</span>
+              <span class="embargo-pill mono" data-i18n="maps.embargoTag">Yayın sürecinde · Görsel gizli</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 2.5 GEOSPATIAL ANALYST PORTFOLIO (GitHub Technical Projects: Antalya & Taurus Mountains) -->
+    <section class="paper-card" id="portfolio">
+      <div class="section-header">
+        <div>
+          <p class="kicker mono" data-i18n="port.kicker">GEOSPATIAL ANALYST · 12 AYLIK PROGRAM (2026–2027)</p>
+          <h2 class="section-title" data-i18n="port.title">Geospatial Portfolyo &amp; Teknik Projeler</h2>
+          <p class="section-intro" data-i18n="port.intro">
+            Antalya ve Toroslar ekseninde CBS, Uzaktan Algılama (Google Earth Engine), Python, PostGIS ve Mekânsal Veri Bilimi yöntemlerini birleştiren açık kaynak proje portfolyom. Her projenin veri metodolojisi, kodları ve İngilizce dokümantasyonu GitHub deposunda yayınlanmaktadır.
+          </p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Portfolyo kategorileri">
+          <button type="button" class="filter-btn active" data-port-filter="all" role="tab" aria-selected="true" data-i18n="port.fAll">Tümü (6)</button>
+          <button type="button" class="filter-btn" data-port-filter="gis" role="tab" aria-selected="false" data-i18n="port.fGis">CBS &amp; Ağ (3)</button>
+          <button type="button" class="filter-btn" data-port-filter="rs" role="tab" aria-selected="false" data-i18n="port.fRs">Uzaktan Algılama (1)</button>
+          <button type="button" class="filter-btn" data-port-filter="ds" role="tab" aria-selected="false" data-i18n="port.fDs">Veri Bilimi &amp; ML (2)</button>
+        </div>
+      </div>
+
+      <div class="portfolio-repo-bar">
+        <div class="portfolio-repo-meta">
+          <span class="mono" data-i18n="port.repoStack">ArcGIS Pro · QGIS · Google Earth Engine · Python · PostGIS · Scikit-learn</span>
+          <strong data-i18n="port.repoLabel">github.com/Seyideds/geospatial-portfolio</strong>
+        </div>
+        <a class="btn btn-dark" href="https://github.com/Seyideds/geospatial-portfolio" target="_blank" rel="noopener noreferrer" data-i18n="port.repoBtn">GitHub Deposunu Aç ↗</a>
+      </div>
+
+      <div class="works-grid">
+        <!-- Project 00: Completed Foundation Project -->
+        <article class="work-item work-highlight port-item" data-port-cat="gis">
+          <div class="work-top">
+            <span class="badge-teal" data-i18n="gp0.status">Tamamlandı ✓ · Aralık 2026</span>
+            <span class="mono" data-i18n="gp0.meta">Proje 00 · Temel CBS, 30m DEM &amp; ArcPy</span>
+          </div>
+          <h3 data-i18n="gp0.title">Antalya İlçelerinin Nüfus ve Yerleşim Dağılımı (ArcGIS Pro &amp; ArcPy)</h3>
+          <p data-i18n="gp0.desc">
+            19 güncel ilçe (geoBoundaries), TÜİK 2024–2025 ADNKS (2.777.677 kişi), 1.002 yerleşim ve dikişsiz 30m Copernicus DEM (ort. 966 m) ile nüfus yoğunluğu (Muratpaşa 5.627 vs. İbradı 4,2 kişi/km²), 5/15 km kıyı tamponu (%55,4 kıyı yoğunlaşması) ve eğim-yerleşim sentezi (3 yayın görseli + ArcPy kodları).
+          </p>
+          <div class="work-footer">
+            <div class="pill-tags mono">
+              <span>ArcGIS Pro 3.5</span>
+              <span>ArcPy</span>
+              <span>EPSG:32636</span>
+              <span>30m DEM</span>
+            </div>
+            <a class="text-link" href="https://github.com/Seyideds/geospatial-portfolio/tree/main/00-antalya-population-settlement" target="_blank" rel="noopener noreferrer" data-i18n="port.viewRepo">GitHub'da İncele ↗</a>
+          </div>
+        </article>
+
+        <!-- Project 01: Yörük Migration Routes -->
+        <article class="work-item port-item" data-port-cat="gis">
+          <div class="work-top">
+            <span class="badge-accent" data-i18n="gp1.status">Planlandı · Oca &amp; Tem 2027</span>
+            <span class="mono" data-i18n="gp1.meta">Proje 01 · Akademik Amiral Proje</span>
+          </div>
+          <h3 data-i18n="gp1.title">Yörük Göç Yolları CBS &amp; Topoğrafya Analizi</h3>
+          <p data-i18n="gp1.desc">
+            Antalya ve Batı/Orta Toroslar'daki geleneksel yaylak–kışlak hareketlerinin yükselti, eğim, su kaynakları ve Tobler En Düşük Maliyetli Yol (Least-Cost Path) koridorlarıyla ilişkisi + interaktif göç haritası.
+          </p>
+          <div class="work-footer">
+            <div class="pill-tags mono">
+              <span>QGIS</span>
+              <span>ArcGIS Pro</span>
+              <span>GeoPandas</span>
+              <span>Folium</span>
+            </div>
+            <a class="text-link" href="https://github.com/Seyideds/geospatial-portfolio/tree/main/01-yoruk-migration" target="_blank" rel="noopener noreferrer" data-i18n="port.viewRepo">GitHub'da İncele ↗</a>
+          </div>
+        </article>
+
+        <!-- Project 02: Land Cover Change -->
+        <article class="work-item port-item" data-port-cat="rs">
+          <div class="work-top">
+            <span class="badge-accent" data-i18n="gp2.status">Planlandı · Mar–May 2027</span>
+            <span class="mono" data-i18n="gp2.meta">Proje 02 · Uzaktan Algılama</span>
+          </div>
+          <h3 data-i18n="gp2.title">Antalya Arazi Örtüsü Değişimi (2017–2026)</h3>
+          <p data-i18n="gp2.desc">
+            Google Earth Engine üzerinde Sentinel-2 ve Landsat görüntüleriyle NDVI/NDWI/NDBI analizi, Random Forest sınıflandırması, doğruluk değerlendirmesi (Confusion Matrix) ve 10 yıllık arazi geçiş matrisi.
+          </p>
+          <div class="work-footer">
+            <div class="pill-tags mono">
+              <span>Google Earth Engine</span>
+              <span>Sentinel-2</span>
+              <span>Random Forest</span>
+            </div>
+            <a class="text-link" href="https://github.com/Seyideds/geospatial-portfolio/tree/main/02-land-cover-change" target="_blank" rel="noopener noreferrer" data-i18n="port.viewRepo">GitHub'da İncele ↗</a>
+          </div>
+        </article>
+
+        <!-- Project 03: Rural Accessibility -->
+        <article class="work-item port-item" data-port-cat="gis">
+          <div class="work-top">
+            <span class="badge-accent" data-i18n="gp3.status">Planlandı · Şub 2027</span>
+            <span class="mono" data-i18n="gp3.meta">Proje 03 · Ağ &amp; Mekânsal Analiz</span>
+          </div>
+          <h3 data-i18n="gp3.title">Kırsal Yerleşimlerin Hizmetlere Erişilebilirliği</h3>
+          <p data-i18n="gp3.desc">
+            Antalya kırsal mahallelerinin sağlık ve eğitim hizmetlerine gerçek yol ağı üzerinden erişim süreleri (10–45 dk izokronlar, OD Cost Matrix), WorldPop nüfus entegrasyonu ve mekânsal eşitsizlik sıcak noktaları.
+          </p>
+          <div class="work-footer">
+            <div class="pill-tags mono">
+              <span>Network Analysis</span>
+              <span>OSMnx</span>
+              <span>WorldPop</span>
+            </div>
+            <a class="text-link" href="https://github.com/Seyideds/geospatial-portfolio/tree/main/03-rural-accessibility" target="_blank" rel="noopener noreferrer" data-i18n="port.viewRepo">GitHub'da İncele ↗</a>
+          </div>
+        </article>
+
+        <!-- Project 04: Tourism & Environmental Pressure -->
+        <article class="work-item port-item" data-port-cat="ds">
+          <div class="work-top">
+            <span class="badge-accent" data-i18n="gp4.status">Planlandı · Haz–Ağu 2027</span>
+            <span class="mono" data-i18n="gp4.meta">Proje 04 · Mekânsal Veri Bilimi</span>
+          </div>
+          <h3 data-i18n="gp4.title">Antalya'da Turizm Yoğunluğu ve Çevresel Baskı</h3>
+          <p data-i18n="gp4.desc">
+            1 km altıgen ızgara üzerinde turizm tesis yoğunluğu ile kıyı arazi değişimi ilişkisinin Global Moran's I, LISA kümelenme ve Mekânsal Regresyon (GWR / PySAL) ile istatistiksel modellenmesi.
+          </p>
+          <div class="work-footer">
+            <div class="pill-tags mono">
+              <span>Python</span>
+              <span>PySAL</span>
+              <span>LISA · GWR</span>
+            </div>
+            <a class="text-link" href="https://github.com/Seyideds/geospatial-portfolio/tree/main/04-tourism-analysis" target="_blank" rel="noopener noreferrer" data-i18n="port.viewRepo">GitHub'da İncele ↗</a>
+          </div>
+        </article>
+
+        <!-- Project 05: Geospatial ML -->
+        <article class="work-item port-item" data-port-cat="ds">
+          <div class="work-top">
+            <span class="badge-accent" data-i18n="gp5.status">Planlandı · Eyl–Kas 2027</span>
+            <span class="mono" data-i18n="gp5.meta">Proje 05 · PostGIS &amp; Geospatial ML</span>
+          </div>
+          <h3 data-i18n="gp5.title">Uydu Verileriyle Arazi Değişim Riski Tahmini (2026–2031)</h3>
+          <p data-i18n="gp5.desc">
+            PostgreSQL/PostGIS mekânsal veri tabanı, Mekânsal Çapraz Doğrulama (Spatial Block CV), Random Forest / Gradient Boosting ve SHAP açıklanabilirliğiyle gelecek arazi dönüşüm risk haritası.
+          </p>
+          <div class="work-footer">
+            <div class="pill-tags mono">
+              <span>PostgreSQL / PostGIS</span>
+              <span>Scikit-learn</span>
+              <span>SHAP</span>
+            </div>
+            <a class="text-link" href="https://github.com/Seyideds/geospatial-portfolio/tree/main/05-geospatial-ml" target="_blank" rel="noopener noreferrer" data-i18n="port.viewRepo">GitHub'da İncele ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. FIELDWORK PHOTOGRAPHY GALLERY (Upgraded feature beyond kgeographer.org) -->
+    <section class="paper-card" id="fieldwork">
+      <div class="section-header">
+        <div>
+          <p class="kicker mono" data-i18n="field.kicker">SAHA GÜNLÜĞÜ &amp; ETNOGRAFİK BELGELEME</p>
+          <h2 class="section-title" data-i18n="field.title">Saha Fotoğrafları (Antalya &amp; Toroslar)</h2>
+          <p class="section-intro" data-i18n="field.intro">
+            Antalya kıyı kuşağından Toroslar yayla yollarına uzanan doktora saha çalışmalarım sırasında kaydettiğim göçer yaşam, karaçadır, el dokuması Yörük kültürel mirası ve kentleşme–sera dönüşümü görsel arşivi.
+          </p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Saha fotoğrafı kategorileri">
+          <button type="button" class="filter-btn active" data-photo-filter="all" role="tab" aria-selected="true" data-i18n="field.fAll">Tümü (9)</button>
+          <button type="button" class="filter-btn" data-photo-filter="nomad" role="tab" aria-selected="false" data-i18n="field.fNomad">Göçerlik &amp; Karaçadır (4)</button>
+          <button type="button" class="filter-btn" data-photo-filter="heritage" role="tab" aria-selected="false" data-i18n="field.fHeritage">Dokuma &amp; Miras (3)</button>
+          <button type="button" class="filter-btn" data-photo-filter="landscape" role="tab" aria-selected="false" data-i18n="field.fLandscape">Kentleşme &amp; Tarım (2)</button>
+        </div>
+      </div>
+
+      <div class="photo-grid" id="photo-grid">
+        <figure class="photo-card" data-photo-cat="nomad">
+          <button type="button" class="lightbox-trigger photo-btn" data-gallery="photos" data-index="0">
+            <img src="assets/photos/yoruk-develeri-toroslar-thumb.jpg" alt="Toroslar orman kuşağında Yörük göç develeri" loading="lazy" />
+          </button>
+          <figcaption>
+            <span class="mono" data-i18n="p0.meta">Nisan 2026 · Toroslar</span>
+            <strong data-i18n="p0.title">Göçerlik ve Deve Kültürü</strong>
+            <p data-i18n="p0.desc">Bahar yayla göçü hazırlığında orman kuşağındaki Yörük develeri.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="photo-card" data-photo-cat="nomad">
+          <button type="button" class="lightbox-trigger photo-btn" data-gallery="photos" data-index="1">
+            <img src="assets/photos/yoruk-kil-keci-surusu-thumb.jpg" alt="Toroslar kızılçam yamacında kıl keçi sürüsü" loading="lazy" />
+          </button>
+          <figcaption>
+            <span class="mono" data-i18n="p1.meta">Nisan 2026 · Kışlak–Yayla Hattı</span>
+            <strong data-i18n="p1.title">Kıl Keçisi Hayvancılığı ve Mera Kullanımı</strong>
+            <p data-i18n="p1.desc">Kızılçam orman açıklığında küçükbaş sürü yönetimi ve gündelik emek.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="photo-card" data-photo-cat="nomad">
+          <button type="button" class="lightbox-trigger photo-btn" data-gallery="photos" data-index="2">
+            <img src="assets/photos/karacadir-toroslar-thumb.jpg" alt="Toroslar konaklama alanında geleneksel kıl karaçadır" loading="lazy" />
+          </button>
+          <figcaption>
+            <span class="mono" data-i18n="p2.meta">Nisan 2026 · Konaklama Yurdu</span>
+            <strong data-i18n="p2.title">Karaçadır: Hareketli Mekânın Mimarisi</strong>
+            <p data-i18n="p2.desc">Keçi kılından dokunmuş geleneksel karaçadır ve geçiş mevsimi konaklaması.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="photo-card" data-photo-cat="nomad">
+          <button type="button" class="lightbox-trigger photo-btn" data-gallery="photos" data-index="3">
+            <img src="assets/photos/karacadir-gundelik-yasam-thumb.jpg" alt="Karaçadır içinde gündelik yaşam ve ev düzeni" loading="lazy" />
+          </button>
+          <figcaption>
+            <span class="mono" data-i18n="p3.meta">Nisan 2026 · Saha Gözlemi</span>
+            <strong data-i18n="p3.title">Karaçadır İçinde Gündelik Yaşam Düzeni</strong>
+            <p data-i18n="p3.desc">İç mekânda yer yaygıları, beslenme ve kadın emeğinin gündelik organizasyonu.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="photo-card" data-photo-cat="heritage">
+          <button type="button" class="lightbox-trigger photo-btn" data-gallery="photos" data-index="4">
+            <img src="assets/photos/el-dokuma-yoruk-heybesi-thumb.jpg" alt="Geometrik motifli el dokuması Yörük heybesi" loading="lazy" />
+          </button>
+          <figcaption>
+            <span class="mono" data-i18n="p4.meta">Nisan 2026 · Maddi Kültür</span>
+            <strong data-i18n="p4.title">El Dokuması Yörük Heybesi ve Motif Belleği</strong>
+            <p data-i18n="p4.desc">Kadınların kuşaktan kuşağa aktardığı kök boyalı geometrik dokuma geleneği.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="photo-card" data-photo-cat="landscape">
+          <button type="button" class="lightbox-trigger photo-btn" data-gallery="photos" data-index="5">
+            <img src="assets/photos/altintas-kentlesme-sahasi-thumb.jpg" alt="Aksu Altıntaş bölgesinde hızlı konut kentleşmesi saha gözlemi" loading="lazy" />
+          </button>
+          <figcaption>
+            <span class="mono" data-i18n="p5.meta">Temmuz 2026 · Aksu / Altıntaş</span>
+            <strong data-i18n="p5.title">Altıntaş Kentleşme Cephesi (Saha Doğrulaması)</strong>
+            <p data-i18n="p5.desc">2016–2025 uydu değişim haritasındaki tarım-sera alanlarının hızlı kentsel dönüşümü.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="photo-card" data-photo-cat="landscape">
+          <button type="button" class="lightbox-trigger photo-btn" data-gallery="photos" data-index="6">
+            <img src="assets/photos/antalya-ovasi-seralar-thumb.jpg" alt="Antalya Ovası örtü altı seralar ve arka planda Toroslar panoraması" loading="lazy" />
+          </button>
+          <figcaption>
+            <span class="mono" data-i18n="p6.meta">Temmuz 2026 · Antalya Ovası</span>
+            <strong data-i18n="p6.title">Sehil Kuşağında Örtü Altı Tarım Peyzajı</strong>
+            <p data-i18n="p6.desc">Toroslar eteklerinden ovaya yayılan sera tarımı ve yerleşik geçim dönüşümü.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="photo-card" data-photo-cat="heritage">
+          <button type="button" class="lightbox-trigger photo-btn" data-gallery="photos" data-index="7">
+            <img src="assets/photos/yoruk-goc-deve-dokumalari-thumb.jpg" alt="Yörük göç canlandırmasında deve sırtı dokuma kilim ve heybe detayları" loading="lazy" />
+          </button>
+          <figcaption>
+            <span class="mono" data-i18n="p7.meta">Ağustos 2026 · Kültürel Miras</span>
+            <strong data-i18n="p7.title">Göç Yükü: Kilim, Çul ve Dokuma Katmanları</strong>
+            <p data-i18n="p7.desc">Yörük şenlikleri ve göç temsillerinde yaşatılan tekstil ve yükleme geleneği.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="photo-card" data-photo-cat="heritage">
+          <button type="button" class="lightbox-trigger photo-btn" data-gallery="photos" data-index="8">
+            <img src="assets/photos/yoruk-deve-suslemeleri-thumb.jpg" alt="Boncuk, ayna ve renkli püsküllerle işlenmiş geleneksel Yörük deve süslemesi" loading="lazy" />
+          </button>
+          <figcaption>
+            <span class="mono" data-i18n="p8.meta">Ağustos 2026 · Etnografik Detay</span>
+            <strong data-i18n="p8.title">Geleneksel Deve Süslemeleri ve Sembolizm</strong>
+            <p data-i18n="p8.desc">Ayna, nazar boncuğu ve el yapımı püsküllerle göç estetiğinde kadın emeği.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 4. RESEARCH & PUBLICATIONS -->
+    <section class="paper-card" id="research">
+      <div class="section-header">
+        <div>
+          <p class="kicker mono" data-i18n="res.kicker">AKADEMİK ARAŞTIRMALAR &amp; YAYINLAR</p>
+          <h2 class="section-title" data-i18n="res.title">Tezler, Bildiriler &amp; Sürdürülebilirlik</h2>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Araştırma filtresi">
+          <button type="button" class="filter-btn active" data-work-filter="all" role="tab" aria-selected="true" data-i18n="filter.all">Tümü</button>
+          <button type="button" class="filter-btn" data-work-filter="thesis" role="tab" aria-selected="false" data-i18n="filter.thesis">Tezler &amp; Araştırma</button>
+          <button type="button" class="filter-btn" data-work-filter="conference" role="tab" aria-selected="false" data-i18n="filter.conference">Kongre Bildirileri</button>
+          <button type="button" class="filter-btn" data-work-filter="policy" role="tab" aria-selected="false" data-i18n="filter.policy">Sürdürülebilirlik</button>
+        </div>
+      </div>
+
+      <div class="works-grid">
+        <!-- PhD Dissertation (Featured Active Project!) -->
+        <article class="work-item work-highlight" data-work-cat="thesis">
+          <div class="work-top">
+            <span class="badge-teal" data-i18n="phd.badge">Doktora Tezi (Devam Ediyor · 1. TİK)</span>
+            <span class="mono" data-i18n="phd.meta">2024–2026 · Akdeniz Üniversitesi · Danışman: Prof. Dr. İhsan Bulut</span>
+          </div>
+          <h3 data-i18n="phd.title">Antalya’da Yörük Kadınların Kültür Coğrafyası</h3>
+          <p data-i18n="phd.summary">
+            Yörük kadınları kültürün pasif taşıyıcıları değil, gündelik pratikleri ve emekleriyle mekânı aktif biçimde üreten özneler olarak ele alan feminist kültür coğrafyası doktora tezi. Göçerlik, yaylacılık, örtü altı tarım ve turizm kaynaklı dönüşümler; Massey’in Güç Geometrisi, Hägerstrand’ın Zaman Coğrafyası, Go-Along yürüyüş mülakatları ve ArcGIS Pro haritalamasıyla çözümlenmektedir.
+          </p>
+          <div class="pill-tags mono">
+            <span data-i18n="phd.t1">Feminist Kültür Coğrafyası</span>
+            <span data-i18n="phd.t2">Massey · Hägerstrand</span>
+            <span data-i18n="phd.t3">Go-Along &amp; Odak Grup</span>
+            <span>ArcGIS Pro 3.5</span>
+          </div>
+        </article>
+
+        <!-- M.A. Thesis -->
+        <article class="work-item" data-work-cat="thesis">
+          <div class="work-top">
+            <span class="badge-accent" data-i18n="w1.type">Yüksek Lisans Tezi</span>
+            <span class="mono" data-i18n="w1.meta">2022 · Akdeniz Üniversitesi</span>
+          </div>
+          <h3 data-i18n="w1.title">Suriyeli Sığınmacı Kadınların Ekonomik ve Sosyokültürel Durumuna Coğrafi Bir Bakış: Kahramanmaraş Örneği</h3>
+          <p data-i18n="w1.summary">
+            Göç ve kadınlar coğrafyası kesişiminde 56 anket ve 13 derinlemesine mülakatla (SPSS 26, Ki-kare &amp; feminist analiz) sığınmacı kadınların mekânsal uyumunu inceleyen saha araştırması.
+          </p>
+          <details class="abstract-drawer">
+            <summary data-i18n="works.readMore">Özet ve yöntem detayını aç</summary>
+            <p data-i18n="w1.detail">
+              Dört bölümden oluşan tezde demografik özellikler (37 soru), beklenti durumları (19 soru) ve yaşam koşulları (18 soru) SPSS 26 ve Ki-kare testleriyle çözümlenmiş; 13 kadın katılımcıyla yapılan 36 soruluk derinlemesine mülakatlar sonucunda sosyoekonomik ve mekânsal uyum önerileri geliştirilmiştir.
+            </p>
+          </details>
+        </article>
+
+        <!-- Health Geography -->
+        <article class="work-item" data-work-cat="thesis">
+          <div class="work-top">
+            <span class="badge-accent" data-i18n="w3.type">Araştırma Çalışması</span>
+            <span class="mono" data-i18n="w3.meta">2023–2024 · Sağlık Coğrafyası</span>
+          </div>
+          <h3 data-i18n="w3.title">Türkiye'de 2009–2022 Yılları Arası Ölüm Nedenlerinin Coğrafi Şartlarla Karşılaştırılması ve Analizi</h3>
+          <p data-i18n="w3.summary">
+            TÜİK il bazlı ölüm istatistiklerinin iklim, yer şekilleri, su kaynakları, kentleşme ve çevresel faktörlerle mekânsal ilişkisini inceleyen demografi ve sağlık coğrafyası araştırması.
+          </p>
+        </article>
+
+        <!-- TUCAUM 2022 -->
+        <article class="work-item" data-work-cat="conference">
+          <div class="work-top">
+            <span class="badge-accent" data-i18n="w4.type">Uluslararası Sempozyum Bildirisi</span>
+            <span class="mono" data-i18n="w4.meta">12–14 Ekim 2022 · TÜCAUM</span>
+          </div>
+          <h3 data-i18n="w4.title">Sosyal Ağlar Kuramı Açısından Kahramanmaraş'ta Yaşayan Suriyeli Sığınmacı Kadınların Durumlarının İncelenmesi</h3>
+          <p data-i18n="w4.summary">
+            TÜCAUM 2022 Uluslararası Coğrafya Sempozyumu'nda sunulan bildiri; göç sonrası dayanışma ve yerleşme kararlarında sosyal ağların mekânsal rolünü değerlendirir.
+          </p>
+        </article>
+
+        <!-- Migration Congress -->
+        <article class="work-item" data-work-cat="conference">
+          <div class="work-top">
+            <span class="badge-accent" data-i18n="w5.type">Uluslararası Kongre Bildirisi</span>
+            <span class="mono" data-i18n="w5.meta">20–22 Mayıs 2022 · 2. Göç Araştırmaları Kongresi</span>
+          </div>
+          <h3 data-i18n="w5.title">Suriyeli Sığınmacı Kadınların Kahramanmaraş'a Uyum Durumları</h3>
+          <p data-i18n="w5.summary">
+            2. Uluslararası Göç Araştırmaları Kongresi'nde sunulan bildiri; dil, sosyal etkileşim ve kentsel yaşam koşulları ekseninde uyum süreçlerini ele alır.
+          </p>
+        </article>
+
+        <!-- UCEK 2023 -->
+        <article class="work-item" data-work-cat="conference">
+          <div class="work-top">
+            <span class="badge-accent" data-i18n="w6.type">Bilimsel Etkinlik</span>
+            <span class="mono">2023 · UCEK Antalya</span>
+          </div>
+          <h3 data-i18n="w6.title">UCEK 2023 Antalya Akademik Katılımı</h3>
+          <p data-i18n="w6.summary">
+            Coğrafya, çevre ve mekânsal planlama alanındaki güncel akademik tartışmaların yürütüldüğü ulusal kongre katılımı.
+          </p>
+        </article>
+
+        <!-- Sustainability Policy -->
+        <article class="work-item" data-work-cat="policy">
+          <div class="work-top">
+            <span class="badge-teal" data-i18n="w7.type">Sürdürülebilirlik &amp; Politika Önerisi</span>
+            <span class="mono" data-i18n="w7.meta">2022–2023 · Antalya Büyükşehir Gençlik Meclisi</span>
+          </div>
+          <h3 data-i18n="w7.title">Sıfır Atık Sosyal Tesisler, Sıfır Karbon Kâğıt Azaltımı ve İklim Ödül Programı</h3>
+          <p data-i18n="w7.summary">
+            Hayvan, Çevre, Enerji ve İklim Değişikliği Çalışma Grubu kapsamında belediye sosyal tesislerinde termos teşviki, kurum içi geri dönüştürülmüş kâğıt kullanımı ve lise/üniversite gençleri için sürdürülebilir enerji &amp; iklim proje yarışması tasarımı.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. STRUCTURED ACADEMIC CV (kgeographer.org/cv/ style — elevating Cartographic Works as first-class outputs!) -->
+    <section class="paper-card" id="cv">
+      <div class="section-header">
+        <div>
+          <p class="kicker mono" data-i18n="cv.kicker">CURRICULUM VITAE</p>
+          <h2 class="section-title" data-i18n="cv.title">Akademik Özgeçmiş</h2>
+        </div>
+        <button type="button" class="btn btn-outline" id="print-cv" data-i18n="contact.print">Özgeçmiş Olarak Yazdır</button>
+      </div>
+
+      <div class="cv-grid">
+        <div class="cv-block">
+          <h3 data-i18n="journey.eduTitle">Eğitim</h3>
+          <dl class="cv-list">
+            <div>
+              <dt class="mono">2024 – <span data-i18n="present">Güncel</span></dt>
+              <dd><strong data-i18n="edu.phdTitle">Coğrafya Anabilim Dalı — Doktora</strong><br /><span data-i18n="edu.phdOrg">Akdeniz Üniversitesi, Sosyal Bilimler Enstitüsü · Antalya</span></dd>
+            </div>
+            <div>
+              <dt class="mono">2018 – 2022</dt>
+              <dd><strong data-i18n="edu.maTitle">Coğrafya Anabilim Dalı — Tezli Yüksek Lisans</strong><br /><span data-i18n="edu.maOrg">Akdeniz Üniversitesi, Sosyal Bilimler Enstitüsü · Antalya</span></dd>
+            </div>
+            <div>
+              <dt class="mono">2018 – 2022</dt>
+              <dd><strong data-i18n="edu.paTitle">Siyaset Bilimi ve Kamu Yönetimi — Lisans</strong><br /><span data-i18n="edu.paOrg">Akdeniz Üniversitesi, İİBF · Antalya</span></dd>
+            </div>
+            <div>
+              <dt class="mono">2012 – 2017</dt>
+              <dd><strong data-i18n="edu.baTitle">Coğrafya Öğretmenliği — Lisans</strong><br /><span data-i18n="edu.baOrg">Atatürk Üniversitesi, Kazım Karabekir Eğitim Fakültesi · Erzurum</span></dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="cv-block">
+          <h3 data-i18n="cv.gisTitle">Teknik &amp; Mekânsal Yetkinlikler</h3>
+          <ul class="tech-list">
+            <li><strong data-i18n="cv.gisL1">CBS &amp; Kartografya:</strong> <span data-i18n="cv.gis1">ArcGIS Pro 3.5, tematik/fiziki haritalama, sayısallaştırma, DEM &amp; yükselti profili</span></li>
+            <li><strong data-i18n="cv.gisL2">Uzaktan Algılama:</strong> <span data-i18n="cv.gis2">Maxar WorldView-2/3 (Esri Wayback), USGS Landsat-5, Global-PCG-10 sera katmanları</span></li>
+            <li><strong data-i18n="cv.gisL3">İstatistik &amp; Veri:</strong> <span data-i18n="cv.gis3">SPSS 26 (Ki-kare, Cronbach alfa, frekans), SmartPLS (SEM), Microsoft Office</span></li>
+            <li><strong data-i18n="cv.gisL4">Nitel Saha Yöntemleri:</strong> <span data-i18n="cv.gis4">Go-Along yürüyüş mülakatları, yarı yapılandırılmış mülakat, odak grup, feminist metodoloji</span></li>
+            <li><strong data-i18n="about.langLabel">Yabancı Dil:</strong> <span data-i18n="about.langVal">İngilizce</span></li>
+          </ul>
+        </div>
+
+        <div class="cv-block">
+          <h3 data-i18n="journey.expTitle">Mesleki Deneyim &amp; Gönüllülük</h3>
+          <dl class="cv-list">
+            <div>
+              <dt class="mono">2019 – 2020</dt>
+              <dd><strong data-i18n="exp.t1Title">Coğrafya Öğretmeni</strong> · Bilimsel Analiz Dershanesi</dd>
+            </div>
+            <div>
+              <dt class="mono">2017 – 2019</dt>
+              <dd><strong data-i18n="exp.t2Title">Müşteri İlişkileri &amp; Saha Deneyimi</strong> · Turkcell TİM</dd>
+            </div>
+            <div>
+              <dt class="mono" data-i18n="cv.vol">Gönüllülük</dt>
+              <dd><strong data-i18n="civic.c1Title">TEMA Vakfı Gönüllüsü</strong> · <span data-i18n="civic.c2Title">Antalya Büyükşehir Belediyesi Gençlik Meclisi</span></dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="cv-block">
+          <h3 data-i18n="journey.certTitle">Eğitimler &amp; Sertifikalar</h3>
+          <dl class="cv-list compact">
+            <div><dt class="mono">2023</dt><dd data-i18n="cert.1">TESEV Webinar — Toplumsal Cinsiyet Eşitliği Politikaları Nasıl Güçlendirilebilir?</dd></div>
+            <div><dt class="mono">2022–23</dt><dd data-i18n="cert.3">Türk Coğrafya Kurumu — Türk Dünyası Akademisi</dd></div>
+            <div><dt class="mono">2018</dt><dd data-i18n="cert.4">Gönüllü Aktivite Liderliği Eğitimi — Oryantiring</dd></div>
+            <div><dt class="mono">2018</dt><dd data-i18n="cert.5">Perakende Satış Sertifika Programı</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CONTACT CARD -->
+    <section class="paper-card contact-card" id="contact">
+      <div>
+        <p class="kicker mono" data-i18n="contact.kicker">İLETİŞİM &amp; AKADEMİK İŞ BİRLİĞİ</p>
+        <h2 class="section-title" data-i18n="contact.title">Birlikte Araştıralım</h2>
+        <p class="body-text" data-i18n="contact.desc">
+          Yörük ve kadınlar coğrafyası, CBS/uzaktan algılama haritalama projeleri, saha iş birlikleri, konferans davetleri veya sürdürülebilirlik çalışmaları için e-posta üzerinden ulaşabilirsiniz.
+        </p>
+      </div>
+      <div class="contact-box">
+        <a class="mail-card" href="mailto:nefisesnk@gmail.com">
+          <span class="mono" data-i18n="contact.emailLabel">E-POSTA</span>
+          <strong>nefisesnk@gmail.com</strong>
+        </a>
+        <div class="contact-meta-row">
+          <div>
+            <span class="mono" data-i18n="contact.locLabel">KONUM</span>
+            <strong>Antalya, Türkiye</strong>
+          </div>
+          <div>
+            <span class="mono" data-i18n="contact.affLabel">KURUM</span>
+            <strong data-i18n="contact.affVal">Akdeniz Üniversitesi · Coğrafya ABD</strong>
+          </div>
+        </div>
+        <div class="action-row">
+          <button type="button" class="btn btn-dark" id="copy-email" data-i18n="contact.copy">E-postayı Kopyala</button>
+          <a class="btn btn-outline" href="https://github.com/Seyideds/geospatial-portfolio" target="_blank" rel="noopener noreferrer" data-i18n="contact.github">GitHub Portfolyosu ↗</a>
+          <span class="copy-toast mono" id="copy-toast" role="status" aria-live="polite"></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- kgeographer-style clean footer colophon -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-card">
+        <div>
+          <strong>snkgeographer</strong> · Seyided Nefise Karaosmanoğlu © <span id="year">2026</span>
+        </div>
+        <div class="mono">Antalya · 36°53′N 30°42′E · <span data-i18n="footer.note">Kartografya &amp; Kültür Coğrafyası Arşivi</span></div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Full-Screen Cartographic & Fieldwork Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-title" hidden>
+    <div class="lightbox-backdrop" data-close-lb></div>
+    <div class="lightbox-dialog">
+      <div class="lightbox-toolbar">
+        <div class="lb-counter mono" id="lb-counter">1 / 8</div>
+        <div class="lb-controls">
+          <button type="button" class="lb-btn" id="lb-zoom" aria-label="Yakınlaştır / Uzaklaştır" data-i18n="lb.zoom">Yakınlaştır (2×)</button>
+          <button type="button" class="lb-btn" id="lb-prev" aria-label="Önceki">←</button>
+          <button type="button" class="lb-btn" id="lb-next" aria-label="Sonraki">→</button>
+          <button type="button" class="lb-btn lb-close" id="lb-close" aria-label="Kapat">×</button>
+        </div>
+      </div>
+      <div class="lightbox-stage" id="lb-stage">
+        <img id="lb-img" src="" alt="" />
+      </div>
+      <div class="lightbox-caption">
+        <div class="mono lb-meta" id="lb-meta"></div>
+        <h3 id="lb-title"></h3>
+        <p id="lb-desc"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
